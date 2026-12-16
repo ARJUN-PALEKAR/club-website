@@ -82,25 +82,33 @@ export default function AboutPage() {
         <h2 className="text-4xl font-bold mb-12 text-center">Faculty In-Charge</h2>
         
         {/* 2. Mapping through the faculty list */}
-        <div className="flex flex-wrap justify-center gap-8">
+        <div className="flex flex-wrap justify-center gap-10">
           {FACULTY_MEMBERS.map((faculty, index) => (
             <div 
               key={index} 
-              className="max-w-sm w-full bg-zinc-900 border border-border p-8 rounded-3xl text-center"
+              className="group max-w-sm w-full bg-gradient-to-b from-zinc-900 to-black border border-white/20 border-b-primary/50 hover:border-primary/80 p-10 rounded-[2rem] text-center transition-all duration-500 lg:hover:-translate-y-2 hover:shadow-[0_10px_40px_-10px_rgba(255,0,0,0.4)] relative overflow-hidden shadow-lg"
             >
-              <div className="relative w-32 h-32 mx-auto mb-6 rounded-full overflow-hidden border-2 border-primary">
+              {/* Permanent subtle glow that intensifies on hover */}
+              <div className="absolute top-0 left-1/2 -translate-x-1/2 w-40 h-40 bg-primary/30 lg:bg-primary/20 blur-[50px] rounded-full opacity-50 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+
+              <div className="relative w-36 h-36 mx-auto mb-8 rounded-full overflow-hidden border-4 border-primary/40 group-hover:border-primary transition-colors duration-500 shadow-2xl relative z-10">
                 <Image 
                   src={faculty.image} 
                   alt={faculty.name} 
                   fill 
-                  className="object-cover" 
+                  className="object-cover group-hover:scale-110 transition-transform duration-700" 
                 />
               </div>
-              <h3 className="text-2xl font-bold">{faculty.name}</h3>
-              <p className="text-primary font-medium mb-4">{faculty.department}</p>
-              <p className="text-sm text-muted-foreground italic">
-                "{faculty.quote}"
-              </p>
+              <h3 className="text-2xl font-black uppercase tracking-wide mb-1 text-white relative z-10">{faculty.name}</h3>
+              <p className="text-primary font-bold text-[10px] uppercase tracking-[0.2em] mb-6 relative z-10">{faculty.department}</p>
+              
+              <div className="relative z-10">
+                <span className="absolute -top-4 -left-1 text-5xl text-white/5 font-serif font-black leading-none">"</span>
+                <p className="text-sm text-zinc-300 font-medium leading-relaxed italic px-4">
+                  {faculty.quote}
+                </p>
+                <span className="absolute -bottom-6 -right-1 text-5xl text-white/5 font-serif font-black leading-none">"</span>
+              </div>
             </div>
           ))}
         </div>

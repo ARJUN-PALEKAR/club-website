@@ -9,23 +9,26 @@ import { ArrowRight } from "lucide-react"
 import Link from "next/link"
 import { cn } from "@/lib/utils"
 import { Marquee } from "@/components/ui/marquee"
+import PixelBlast from "@/components/PixelBlast";
+import HalftoneFlow from "@/components/ui/halftone-flow";
+import { CyberFrame } from "@/components/ui/cyber-frame";
 
- 
+
 
 gsap.registerPlugin(ScrollTrigger, TextPlugin)
 
 // --- ALUMNI DATA ---
 const alumni = [
   {
-    name: "Alex Rivera",
+    name: "stud1",
     company: "Google",
     companyLogo: "https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_Selection_G_Suite_Name_Logo_2015.png",
     batch: "Batch 2020-2024",
-    offer: "60 LPA Package",
+    offer: " LPA Package",
     img: "https://avatar.vercel.sh/alex",
   },
   {
-    name: "Sarah Chen",
+    name: "stud2",
     company: "NVIDIA",
     companyLogo: "https://upload.wikimedia.org/wikipedia/sco/2/21/Nvidia_logo.svg",
     batch: "Batch 2021-2025",
@@ -33,19 +36,19 @@ const alumni = [
     img: "https://avatar.vercel.sh/sarah",
   },
   {
-    name: "Marcus Thorne",
+    name: "stud3",
     company: "Tesla",
     companyLogo: "https://upload.wikimedia.org/wikipedia/commons/b/bd/Tesla_Motors.svg",
     batch: "Batch 2019-2023",
-    offer: "52 LPA",
+    offer: " LPA",
     img: "https://avatar.vercel.sh/marcus",
   },
   {
-    name: "Priya Das",
+    name: "stud4",
     company: "Microsoft",
     companyLogo: "https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg",
     batch: "Batch 2020-2024",
-    offer: "45 LPA",
+    offer: " LPA",
     img: "https://avatar.vercel.sh/priya",
   },
 ]
@@ -53,32 +56,32 @@ const alumni = [
 const AlumniCard = ({ img, name, company, companyLogo, batch, offer }: any) => (
   <figure
     className={cn(
-      "relative w-[320px] sm:w-[500px] h-[200px] sm:h-[240px] cursor-pointer overflow-hidden rounded-2xl border flex items-center p-0 mx-4 sm:mx-6",
+      "relative w-[280px] sm:w-[500px] h-[160px] sm:h-[240px] cursor-pointer overflow-hidden rounded-2xl border flex items-center p-0 mx-3 sm:mx-6",
       "border-white/10 bg-zinc-900/50 hover:bg-zinc-800 transition-all duration-300",
     )}
   >
-    <div className="w-[60%] sm:w-2/5 h-full relative border-r border-white/5 shrink-0">
+    <div className="w-[50%] sm:w-2/5 h-full relative border-r border-white/5 shrink-0">
       <img className="object-cover w-full h-full" src={img || "/placeholder.svg"} alt={name} />
     </div>
     
-    <div className="w-[40%] sm:w-3/5 p-4 sm:p-8 flex flex-col justify-center gap-1 sm:items-center sm:text-center">
-      <div className="flex items-center gap-2 mb-1">
+    <div className="w-[50%] sm:w-3/5 p-3 sm:p-8 flex flex-col justify-center gap-1 sm:items-center sm:text-center">
+      <div className="flex items-center gap-1.5 sm:gap-2 mb-0.5 sm:mb-1">
         <img
           src={companyLogo || "/placeholder.svg"}
           alt={company}
-          className="h-4 sm:h-5 w-auto object-contain opacity-80"
+          className="h-3 sm:h-5 w-auto object-contain opacity-80"
         />
         <p className="hidden sm:block text-primary font-bold text-[10px] sm:text-xs tracking-widest uppercase">{company}</p>
       </div>
       
-      <figcaption className="text-lg sm:text-2xl font-black text-white tracking-tight leading-none mb-1 text-balance">
+      <figcaption className="text-base sm:text-2xl font-black text-white tracking-tight leading-none mb-1 text-balance">
         {name}
       </figcaption>
       
-      <p className="text-zinc-500 text-[10px] sm:text-sm font-medium">{batch}</p>
+      <p className="text-zinc-500 text-[9px] sm:text-sm font-medium">{batch}</p>
       
-      <div className="mt-2 sm:mt-4">
-        <span className="text-[10px] font-black text-green-400 bg-green-400/10 px-2 sm:px-3 py-1 sm:py-1.5 rounded-md border border-green-400/20 uppercase tracking-widest whitespace-nowrap">
+      <div className="mt-1.5 sm:mt-4">
+        <span className="text-[9px] sm:text-[10px] font-black text-green-400 bg-green-400/10 px-1.5 sm:px-3 py-0.5 sm:py-1.5 rounded-md border border-green-400/20 uppercase tracking-widest whitespace-nowrap">
           {offer}
         </span>
       </div>
@@ -93,21 +96,29 @@ export default function Home() {
   const containerRef = useRef<HTMLDivElement>(null)
   const heroSectionRef = useRef<HTMLElement>(null)
   const heroTextRef = useRef<HTMLDivElement>(null)
-  const titleTextRef = useRef<HTMLHeadingElement>(null) 
+  const titleTextRef = useRef<HTMLDivElement>(null) 
   const visionStickyRef = useRef<HTMLDivElement>(null)
   const loaderRef = useRef<HTMLDivElement>(null)
 
-useEffect(() => {
+  useEffect(() => {
+    const hasLoaded = sessionStorage.getItem("cyborg_loaded");
+    let interval: NodeJS.Timeout;
 
-  let interval = setInterval(() => {
-      setProgress((prev) => {
-        if (prev >= 100) {
-          clearInterval(interval);
-          return 100;
-        }
-        return prev + 1;
-      });
-    }, 20);
+    if (hasLoaded) {
+      setIsLoading(false);
+      setProgress(100);
+    } else {
+      sessionStorage.setItem("cyborg_loaded", "true");
+      interval = setInterval(() => {
+        setProgress((prev) => {
+          if (prev >= 100) {
+            clearInterval(interval);
+            return 100;
+          }
+          return prev + 1;
+        });
+      }, 20);
+    }
 
     const ctx = gsap.context(() => {
       // --- 0. ENTRANCE ANIMATION (Triggered when loading finishes) ---
@@ -127,7 +138,10 @@ useEffect(() => {
             duration: 1.5,
             stagger: 0.1,
             ease: "power3.out",
-          }, "-=0.8");
+          }, "-=0.8")
+          .fromTo(".stat-counter-1", { innerText: 0 }, { innerText: 6, duration: 2, ease: "power2.out", snap: { innerText: 1 } }, "-=1.5")
+          .fromTo(".stat-counter-2", { innerText: 0 }, { innerText: 110, duration: 2, ease: "power2.out", snap: { innerText: 1 } }, "-=2")
+          .fromTo(".stat-counter-3", { innerText: 0 }, { innerText: 5, duration: 2, ease: "power2.out", snap: { innerText: 1 } }, "-=2");
      }
     // --- 0. MOUSE MOVE TILT LOGIC (Applied to Text Only) ---
     // This creates the quick setter functions for high performance 
@@ -194,12 +208,16 @@ useEffect(() => {
         })
         gsap.to(".vision-card-container", {
           gap: "40px",
+          force3D: true, // Force hardware acceleration
           scrollTrigger: { trigger: visionStickyRef.current, start: "top 60%", end: "bottom bottom", scrub: 1 }
         });
         gsap.utils.toArray(".vision-card-3d").forEach((card: any) => {
+          // Set willChange before animating to prevent stutter
+          gsap.set(card, { willChange: "transform, border-radius" });
           gsap.to(card, {
             rotationY: 180,
             borderRadius: "20px", 
+            force3D: true, // Force hardware acceleration
             scrollTrigger: { trigger: card, start: "top 35%", end: "top 0%", scrub: 1 },
           })
         })
@@ -218,12 +236,12 @@ useEffect(() => {
 
     }, containerRef)
 
-    const timeout = setTimeout(() => setIsLoading(false), 2500);
+    const timeout = hasLoaded ? undefined : setTimeout(() => setIsLoading(false), 2500);
     
     return () => {
      ctx.revert();
-      clearTimeout(timeout);
-      clearInterval(interval)
+      if (timeout) clearTimeout(timeout);
+      if (interval) clearInterval(interval);
     }
   }, [isLoading])
 
@@ -260,48 +278,86 @@ useEffect(() => {
       <section 
         ref={heroSectionRef} 
         className={cn(
-          "relative min-h-screen flex flex-col items-center justify-center overflow-hidden px-6 pt-20 lg:pt-0 perspective-2000",
+          "relative min-h-screen flex flex-col items-center justify-center overflow-hidden px-6 pt-32 lg:pt-0 pb-12 lg:pb-0 perspective-2000",
           isLoading ? "invisible" : "visible" // Hide content until loader finishes
         )}
       >
-        {/* SHADER BACKGROUND - FIXED POSITIONING */}
-        <div className="absolute inset-0 z-0 pointer-events-none">
-          <ShaderAnimation />
+        {/* HALFTONE FLOW BACKGROUND */}
+        <div className="absolute inset-0 z-0">
+          <HalftoneFlow className="absolute inset-0 h-full w-full" />
         </div>
 
-        {/* BACKGROUND TINTS & GRIDS */}
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(220,38,38,0.2),transparent_70%)] z-1 pointer-events-none" />
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:40px_40px] z-1 pointer-events-none opacity-25" />
-
-        <div className="container mx-auto relative z-10 w-full flex flex-col items-center justify-center">
+        <div className="container mx-auto relative z-10 w-full flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-8 h-full">
           
-          {/* CENTERED TEXT CONTAINER */}
-          <div ref={heroTextRef} className="text-center flex flex-col items-center relative z-20 [transform-style:preserve-3d]">
+          {/* LEFT SIDE: LOGO & CONTENT */}
+          <div ref={heroTextRef} className="flex-1 text-center lg:text-left flex flex-col items-center lg:items-start relative z-20 [transform-style:preserve-3d]">
             
-            {/* 3D TILT TEXT */}
-            <h1 
+            {/* 3D TILT LOGO */}
+            <div 
               ref={titleTextRef}
-              className="text-6xl sm:text-8xl lg:text-[10rem] xl:text-[13rem] font-black tracking-tighter mb-4 leading-[0.8] uppercase text-white drop-shadow-2xl will-change-transform"
+              className="mb-6 drop-shadow-2xl will-change-transform flex justify-center lg:justify-start"
               style={{ transformStyle: "preserve-3d" }}
             >
-              CYBORG <br /> 
-              <span className="text-transparent bg-clip-text bg-gradient-to-b from-white to-zinc-700">
-                CLUB
-              </span>
-            </h1>
+              <img 
+                src="/images/cyborg-logo-red.png" 
+                alt="Cyborg Club Logo" 
+                className="w-[50vw] sm:w-[40vw] lg:w-full max-w-[200px] sm:max-w-[250px] lg:max-w-[350px] xl:max-w-[400px] h-auto object-contain drop-shadow-[0_0_15px_rgba(255,255,255,0.2)]"
+              />
+            </div>
             
-            <p className="text-lg md:text-2xl text-zinc-400 max-w-2xl mt-8 mb-12 leading-relaxed font-medium">
+            <p className="text-xl md:text-3xl text-zinc-300 max-w-2xl mb-12 leading-relaxed font-semibold">
               Inspired by thought, shaped by action, the Cyborg spirit!
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-6 w-full sm:w-auto justify-center">
-              <Link href="/recruitment" className="bg-primary text-black px-12 py-5 rounded-full font-bold flex items-center justify-center gap-2 hover:bg-white hover:scale-105 transition-all duration-300 group text-lg">
+            {/* QUICK STATS */}
+            <div className="flex items-center justify-between lg:justify-start gap-4 sm:gap-10 mb-10 w-full max-w-lg lg:max-w-none border-y border-white/10 py-6 relative">
+              <div className="absolute left-0 top-0 w-1 sm:w-2 h-full bg-primary shadow-[0_0_10px_rgba(255,0,0,0.5)]"></div>
+              
+              <div className="flex flex-col items-center lg:items-start pl-3 sm:pl-4">
+                <span className="text-3xl sm:text-5xl font-black text-white font-mono flex items-center drop-shadow-md">
+                  <span className="stat-counter-2">110</span><span className="text-xl sm:text-3xl text-primary ml-0.5">+</span>
+                </span>
+                <span className="text-[9px] sm:text-xs text-zinc-400 font-bold uppercase tracking-[0.2em] mt-1">Members</span>
+              </div>
+              
+              <div className="w-[1px] h-10 bg-white/10 hidden sm:block"></div>
+              
+              <div className="flex flex-col items-center lg:items-start">
+                <span className="text-3xl sm:text-5xl font-black text-white font-mono drop-shadow-md">
+                  <span className="stat-counter-1">6</span>
+                </span>
+                <span className="text-[9px] sm:text-xs text-zinc-400 font-bold uppercase tracking-[0.2em] mt-1">Domains</span>
+              </div>
+              
+              <div className="w-[1px] h-10 bg-white/10 hidden sm:block"></div>
+              
+              <div className="flex flex-col items-center lg:items-start pr-2">
+                <span className="text-3xl sm:text-5xl font-black text-white font-mono flex items-center drop-shadow-md">
+                  <span className="stat-counter-3">5</span><span className="text-xl sm:text-3xl text-primary ml-0.5">+</span>
+                </span>
+                <span className="text-[9px] sm:text-xs text-zinc-400 font-bold uppercase tracking-[0.2em] mt-1">Events</span>
+              </div>
+            </div>
+
+            <div className="flex flex-col sm:flex-row gap-6 w-full sm:w-auto justify-center lg:justify-start">
+              <Link href="/recruitment" className="bg-primary text-black px-10 py-4 rounded-full font-bold flex items-center justify-center gap-2 hover:bg-white hover:scale-105 transition-all duration-300 group text-lg">
                 Join the Hub <ArrowRight className="group-hover:translate-x-1 transition-transform" />
               </Link>
-              <Link href="/events" className="border border-white/20 bg-white/5 backdrop-blur-sm px-12 py-5 rounded-full font-bold hover:bg-white/10 hover:border-white/40 transition-all duration-300 flex items-center justify-center text-lg">
+              <Link href="/events" className="border border-white/20 bg-white/5 backdrop-blur-sm px-10 py-4 rounded-full font-bold hover:bg-white/10 hover:border-white/40 transition-all duration-300 flex items-center justify-center text-lg">
                 Explore Events
               </Link>
             </div>
+          </div>
+
+          {/* RIGHT SIDE: TEAM PHOTO */}
+          <div className="flex-1 w-full flex justify-center lg:justify-end relative z-20 mt-10 mb-8 lg:mt-0 lg:mb-0">
+            <CyberFrame className="w-full max-w-[550px] lg:max-w-[600px] xl:max-w-[620px] aspect-[4/3] hover:scale-[1.02] transition-transform duration-500 cursor-pointer overflow-hidden">
+              <img 
+                src="/team/team13.jpg" 
+                alt="Cyborg Team"
+                className="w-full h-full object-cover scale-110 sm:scale-100 lg:grayscale lg:hover:grayscale-0 transition-all duration-700"
+              />
+            </CyberFrame>
           </div>
 
         </div>
@@ -322,7 +378,7 @@ useEffect(() => {
             {/* Back */}
             <div className="vision-card-back !text-black border-0">
               <span>01</span>
-              <p>Tech Hub</p>
+              <p className="text-2xl sm:text-3xl md:text-4xl mt-2">Tech Hub</p>
               <p className="text-sm mt-4 opacity-80 font-sans">Where students explore intelligence beyond the classroom</p>
             </div>
           </div>
@@ -335,8 +391,8 @@ useEffect(() => {
               {/* Back */}
             <div className="vision-card-back !text-white border-0">
               <span>02</span>
-              <p>Innovation First</p>
-              <p className="text-sm mt-4 opacity-80 font-sans">Turning ideas into reality , the Cyborg way.</p>
+              <p className="text-2xl sm:text-3xl md:text-4xl mt-2">Innovation First</p>
+              <p className="text-sm mt-4 opacity-80 font-sans">Turning ideas into reality, the Cyborg way.</p>
             </div>
           </div>
 
@@ -348,7 +404,7 @@ useEffect(() => {
               {/* Back */}
             <div className="vision-card-back !text-white border-0">
               <span>03</span>
-              <p>Community Impact</p>
+              <p className="text-2xl sm:text-3xl md:text-4xl mt-2">Community Impact</p>
               <p className="text-sm mt-4 opacity-80 font-sans">Building connections beyond the classroom.</p>
             </div>
           </div>
@@ -377,11 +433,13 @@ useEffect(() => {
     </div>
 
     {/* RIGHT: Robot Spline Scene */}
-    <div className="flex-1 w-full h-[400px] sm:h-[500px] lg:h-[600px] relative">
-      <SplineScene 
-        scene="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode"
-        className="w-full h-full"
-      />
+    <div className="flex-1 w-full h-[400px] sm:h-[500px] lg:h-[600px] relative flex items-center justify-center overflow-visible">
+      <div className="w-full h-full scale-125 transform origin-center">
+        <SplineScene 
+          scene="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode"
+          className="w-full h-full pointer-events-none"
+        />
+      </div>
       {/* Optional: Add the radial glow behind the robot to make it pop */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] bg-white opacity-10 blur-[100px] rounded-full pointer-events-none" />
     </div>
