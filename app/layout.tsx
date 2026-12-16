@@ -10,9 +10,8 @@ const geistSans = Geist({ subsets: ["latin"], variable: "--font-sans" })
 const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" })
 
 export const metadata: Metadata = {
-  title: "Cyborg | AI & Robotics Club",
-  description: "The premier Artificial Intelligence and Robotics club of our college.",
-  generator: "v0.app",
+  title: "Cyborg Club SRM Ramapuram",
+  description: "Leading Technical Club of SRM Ramapuram.",
   icons: {
     icon: [
       {

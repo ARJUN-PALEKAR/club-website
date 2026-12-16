@@ -4,6 +4,7 @@ import { useEffect } from "react"
 import { gsap } from "gsap"
 import Image from "next/image"
 import { Calendar, MapPin } from "lucide-react"
+import { CardBody, CardContainer, CardItem } from "@/components/ui/3d-card"
 
 const eventsData = {
   upcoming: [
@@ -44,6 +45,54 @@ const eventsData = {
   ],
 }
 
+function Event3DCard({ event, isPast }: { event: any, isPast?: boolean }) {
+  return (
+    <CardContainer className="inter-var w-full">
+      <CardBody className={`relative group/card hover:shadow-2xl hover:shadow-primary/[0.1] bg-zinc-950 border-white/[0.1] w-full h-auto rounded-xl p-6 border transition-all duration-500 ${isPast ? 'lg:grayscale hover:grayscale-0' : ''}`}>
+        
+        <CardItem
+          translateZ="50"
+          className="text-3xl sm:text-4xl font-black text-white uppercase tracking-tight leading-none"
+        >
+          {event.title}
+        </CardItem>
+        
+        <CardItem
+          as="p"
+          translateZ="60"
+          className="text-zinc-400 text-sm max-w-sm mt-2 line-clamp-2"
+        >
+          {event.desc}
+        </CardItem>
+        
+        <CardItem translateZ="100" className="w-full mt-6">
+          <img
+            src={event.image || "/placeholder.svg"}
+            className="w-full h-auto max-h-[400px] object-contain rounded-xl group-hover/card:shadow-xl bg-black/20"
+            alt={event.title}
+          />
+        </CardItem>
+        
+        <div className="flex justify-between items-center mt-6">
+          <CardItem
+            translateZ={20}
+            className="flex items-center gap-1.5 text-xs font-bold text-primary uppercase"
+          >
+            <Calendar size={14} /> {event.date}
+          </CardItem>
+          
+          <CardItem
+            translateZ={20}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 text-white text-xs font-bold uppercase"
+          >
+            <MapPin size={12} /> {event.location}
+          </CardItem>
+        </div>
+      </CardBody>
+    </CardContainer>
+  );
+}
+
 export default function EventsPage() {
   useEffect(() => {
     gsap.from(".event-section", {
@@ -67,31 +116,9 @@ export default function EventsPage() {
           <span className="bg-primary w-2 h-8 rounded-full" />
           Upcoming Events
         </h2>
-        <div className="grid md:grid-cols-1 gap-8">
+        <div className="grid lg:grid-cols-2 gap-8">
           {eventsData.upcoming.map((event) => (
-            <div
-              key={event.id}
-              className="group relative grid md:grid-cols-2 gap-8 bg-zinc-900 border border-primary/30 rounded-3xl overflow-hidden hover:border-primary transition-colors"
-            >
-              <div className="relative h-[300px] md:h-full">
-                <Image src={event.image || "/placeholder.svg"} alt={event.title} fill className="object-cover" />
-              </div>
-              <div className="p-8 flex flex-col justify-center">
-                <div className="flex gap-4 mb-4">
-                  <span className="flex items-center gap-2 text-xs font-bold text-primary uppercase border border-primary/20 px-3 py-1 rounded-full">
-                    <Calendar size={14} /> {event.date}
-                  </span>
-                  <span className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase bg-white/5 px-3 py-1 rounded-full">
-                    <MapPin size={14} /> {event.location}
-                  </span>
-                </div>
-                <h3 className="text-4xl font-bold mb-4">{event.title}</h3>
-                <p className="text-muted-foreground mb-8 text-lg">{event.desc}</p>
-                <button className="self-start px-8 py-3 bg-white text-black font-bold rounded-full hover:bg-primary hover:text-white transition-colors">
-                  <s>Register Now</s>
-                </button>
-              </div>
-            </div>
+            <Event3DCard key={event.id} event={event} />
           ))}
         </div>
       </section>
@@ -102,21 +129,9 @@ export default function EventsPage() {
           <span className="bg-zinc-700 w-2 h-8 rounded-full" />
           Past Events
         </h2>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-2 gap-8">
+        <div className="grid lg:grid-cols-2 gap-8">
           {eventsData.past.map((event) => (
-            <div key={event.id} className="bg-zinc-900 border border-border rounded-3xl overflow-hidden group">
-              <div className="relative h-64 grayscale group-hover:grayscale-0 transition-all duration-500">
-                <Image src={event.image || "/placeholder.svg"} alt={event.title} fill className="object-cover" />
-              </div>
-              <div className="p-6">
-                <h3 className="text-2xl font-bold mb-2">{event.title}</h3>
-                <p className="text-muted-foreground text-sm mb-4">{event.desc}</p>
-                <div className="flex justify-between items-center text-xs font-mono text-muted-foreground">
-                  <span>{event.date}</span>
-                  <span className="text-primary uppercase">Completed</span>
-                </div>
-              </div>
-            </div>
+            <Event3DCard key={event.id} event={event} isPast={true} />
           ))}
         </div>
       </section>

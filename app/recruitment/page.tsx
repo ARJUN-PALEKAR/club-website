@@ -28,13 +28,12 @@ export default function RecruitmentPage() {
         </h1>
 
         <p className="text-muted-foreground text-xl mb-10 leading-relaxed">
-          Thank you for your overwhelming interest in joining CYBORG. The current recruitment window has closed as of
-          last week.
+          Thank you for your overwhelming interest in joining CYBORG. The current recruitment window has closed.
         </p>
 
         <div className="p-6 bg-black/50 border border-border rounded-2xl mb-8">
           <p className="text-lg font-bold">Next Recruitment Cycle Begins:</p>
-          <p className="text-primary font-mono text-2xl mt-2 tracking-widest">AUGUST 2026</p>
+          <p className="text-primary font-mono text-2xl mt-2 tracking-widest">idk</p>
         </div>
 
         <button className="flex items-center justify-center gap-2 w-full max-w-xs mx-auto py-4 border border-primary text-primary font-bold rounded-full hover:bg-primary hover:text-white transition-all group">
